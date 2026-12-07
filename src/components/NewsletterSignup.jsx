@@ -13,25 +13,34 @@ const NewsletterSignup = ({
     className = '',
 }) => {
     const [email, setEmail] = useState('');
-    const [status, setStatus] = useState('idle'); // idle | success | error
+    const [status, setStatus] = useState('idle'); // idle | submitting | success | error
     const formRef = useRef(null);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
+        e.preventDefault();
         // Honeypot: a real person never fills this. If it's filled, drop silently.
         const hp = formRef.current?.querySelector('input[name="hp_website"]');
-        if (hp && hp.value) {
-            e.preventDefault();
-            return;
-        }
-        // Validate before letting the native POST reach MailerLite.
-        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-        if (!valid) {
-            e.preventDefault();
+        if (hp && hp.value) return;
+
+        const addr = email.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr)) {
             setStatus('error');
             return;
         }
-        // Let the form POST into the hidden iframe; show the confirm message.
-        setStatus('success');
+
+        setStatus('submitting');
+        try {
+            const body = new URLSearchParams();
+            body.append('fields[email]', addr);
+            body.append('ml-submit', '1');
+            body.append('anticsrf', 'true');
+            // no-cors: the request reaches MailerLite; the opaque response isn't readable,
+            // which is fine — double opt-in confirms the address by email.
+            await fetch(MAILERLITE_ACTION, { method: 'POST', mode: 'no-cors', body });
+            setStatus('success');
+        } catch (err) {
+            setStatus('error');
+        }
     };
 
     return (
@@ -49,10 +58,8 @@ const NewsletterSignup = ({
                         <form
                             ref={formRef}
                             className="newsletter-form"
-                            action={MAILERLITE_ACTION}
-                            method="post"
-                            target="ml_newsletter_frame"
                             onSubmit={handleSubmit}
+                            noValidate
                         >
                             <label htmlFor="newsletter-email" className="sr-only">
                                 Email address
@@ -81,10 +88,12 @@ const NewsletterSignup = ({
                                 autoComplete="off"
                                 aria-hidden="true"
                             />
-                            <input type="hidden" name="ml-submit" value="1" />
-                            <input type="hidden" name="anticsrf" value="true" />
-                            <button type="submit" className="newsletter-btn">
-                                Subscribe
+                            <button
+                                type="submit"
+                                className="newsletter-btn"
+                                disabled={status === 'submitting'}
+                            >
+                                {status === 'submitting' ? 'Subscribing…' : 'Subscribe'}
                             </button>
                         </form>
                         {status === 'error' && (
@@ -96,14 +105,6 @@ const NewsletterSignup = ({
                     </>
                 )}
             </div>
-
-            {/* Hidden target so submitting doesn't navigate the page away */}
-            <iframe
-                name="ml_newsletter_frame"
-                title="newsletter subscription"
-                className="newsletter-frame"
-                aria-hidden="true"
-            />
         </section>
     );
 };
