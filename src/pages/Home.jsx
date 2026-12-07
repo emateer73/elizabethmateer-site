@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../components/Button';
+import NewsletterSignup from '../components/NewsletterSignup';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import './Home.css';
 import PortraitImage from '../assets/profile6.png';
@@ -123,6 +124,9 @@ const Home = () => {
                     </p>
                 </div>
             </section>
+
+            {/* Newsletter signup */}
+            <NewsletterSignup />
         </div>
     );
 };

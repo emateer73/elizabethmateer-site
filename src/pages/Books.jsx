@@ -1,5 +1,6 @@
 import React from 'react';
 import Button from '../components/Button';
+import NewsletterSignup from '../components/NewsletterSignup';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import SearchingHomeCover from '../assets/searching-for-home.webp';
 import BreakfastCover from '../assets/a new type of breakfast book cover.jpg';
@@ -51,14 +52,12 @@ const Books = () => {
                         </div>
                     </div>
                 </div>
-
-                <section className="events-section">
-                    <p className="readings-note">
-                        Readings and events go out first to{' '}
-                        <a href="https://elizabethmateer.substack.com/" target="_blank" rel="noopener noreferrer">my newsletter →</a>
-                    </p>
-                </section>
             </div>
+
+            <NewsletterSignup
+                heading="Readings & new work"
+                blurb="Readings, events, and new writing go out first to my newsletter. A few times a year, plus a longer note each December."
+            />
         </div>
     );
 };
