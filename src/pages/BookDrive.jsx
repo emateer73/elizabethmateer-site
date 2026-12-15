@@ -1,10 +1,7 @@
 import React from 'react';
 import Button from '../components/Button';
-import { ExternalLink } from 'lucide-react';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import './BookDrive.css';
-
-const WISHLIST_URL = 'https://www.amazon.com/hz/wishlist/ls/2F31NCGUPC037';
 
 const HollyDivider = () => (
     <div className="bd-ornament" role="presentation" aria-hidden="true">
@@ -34,75 +31,46 @@ const BookDrive = () => {
                     <span className="bd-eyebrow">Holiday 2026 · Boston</span>
                     <h1 className="bd-title">A Story of Their Own</h1>
                     <p className="bd-lead">
-                        A holiday drive collecting new books and pajamas for children in the Boston area,
-                        in partnership with Beyond Bedtime.
+                        This holiday season, a small community drive brought new books and pajamas to children
+                        in the Boston area, through Beyond Bedtime. Thank you to everyone who gave.
                     </p>
                 </header>
+
+                <HollyDivider />
+
+                {/* Impact */}
+                <section className="bd-section bd-impact">
+                    <div className="bd-stats">
+                        <div className="bd-stat">
+                            <span className="bd-stat-num">50</span>
+                            <span className="bd-stat-label">new books</span>
+                        </div>
+                        <div className="bd-stat">
+                            <span className="bd-stat-num">37</span>
+                            <span className="bd-stat-label">pairs of pajamas</span>
+                        </div>
+                        <div className="bd-stat">
+                            <span className="bd-stat-num">87</span>
+                            <span className="bd-stat-label">gifts for local kids</span>
+                        </div>
+                    </div>
+                    <p>
+                        Most of it came from my own building, neighbors who quietly filled a box in the lobby,
+                        alongside friends and a few people I have never met. Every book and every pair of pajamas
+                        is going to a child who will have a warmer night because of it.
+                    </p>
+                </section>
 
                 <HollyDivider />
 
                 {/* Why */}
                 <section className="bd-section bd-why">
                     <p>
-                        Every child deserves a book to call their own and a warm night&rsquo;s sleep. This season,
-                        neighbors and friends around Boston are putting together new books and pajamas for local
-                        kids, and sending them where they&rsquo;re needed through Beyond Bedtime.
-                    </p>
-                    <p>
                         One of my first volunteer experiences was reading to children through the Pajama Program
-                        in New York. This is a small way to bring that full circle.
+                        in New York. A book of one&rsquo;s own and a fresh pair of pajamas are small things that do
+                        something quietly steadying for a kid at the end of the day, and a lot of children never
+                        get either one new. This was a way to bring that full circle.
                     </p>
-                </section>
-
-                {/* How to help */}
-                <section className="bd-section">
-                    <div className="bd-section-header">
-                        <h2 className="bd-heading">Two ways to give</h2>
-                    </div>
-
-                    <div className="bd-help-grid">
-                        <div className="bd-help-card">
-                            <span className="bd-card-number">01</span>
-                            <h3 className="bd-card-title">Give from the wishlist</h3>
-                            <p className="bd-card-text">
-                                Choose a book or a pajama set and it ships straight to the drive. The easiest option
-                                if you&rsquo;re outside Boston or short on time.
-                            </p>
-                            <Button href={WISHLIST_URL} variant="primary" className="bd-btn">
-                                Shop the wishlist <ExternalLink size={14} style={{ marginLeft: '6px', opacity: 0.7 }} />
-                            </Button>
-                        </div>
-
-                        <div className="bd-help-card">
-                            <span className="bd-card-number">02</span>
-                            <h3 className="bd-card-title">Give in person</h3>
-                            <p className="bd-card-text">
-                                Prefer to hand off books or pajamas directly? Get in touch and we&rsquo;ll
-                                coordinate a drop-off somewhere in Boston.
-                            </p>
-                            <Button to="/contact" variant="outline" className="bd-btn">
-                                Get in touch
-                            </Button>
-                        </div>
-                    </div>
-                </section>
-
-                <HollyDivider />
-
-                {/* What's welcome + dates */}
-                <section className="bd-section bd-details">
-                    <div className="bd-detail-block">
-                        <h2 className="bd-heading">What&rsquo;s welcome</h2>
-                        <ul className="bd-list">
-                            <li>New children&rsquo;s books, ages 0 to 12</li>
-                            <li>New pajama sets, complete with tops and bottoms, sizes 0 to 12</li>
-                            <li>New and unused only, please</li>
-                        </ul>
-                    </div>
-                    <div className="bd-detail-block">
-                        <h2 className="bd-heading">When</h2>
-                        <p className="bd-when">Now through December&nbsp;12.</p>
-                    </div>
                 </section>
 
                 <HollyDivider />
@@ -113,24 +81,21 @@ const BookDrive = () => {
                     <h2 className="bd-heading">Beyond Bedtime</h2>
                     <p>
                         Beyond Bedtime is a national nonprofit that gives children facing adversity new books and
-                        pajamas, so they can feel cared for and ready to rest. Everything collected here goes to
-                        families in the Boston area through their local program partners.
+                        pajamas, so they can feel cared for and ready to rest. Everything collected went to families
+                        in the Boston area through their local program partners.
                     </p>
                 </section>
 
-                {/* CTA */}
+                {/* Closing */}
                 <section className="bd-cta-section">
                     <div className="bd-cta-card">
-                        <span className="bd-cta-eyebrow">Join in</span>
+                        <span className="bd-cta-eyebrow">Until next year</span>
                         <h2 className="bd-cta-title">Give a book, give a good night</h2>
                         <p className="bd-cta-body">
-                            A single book and a warm pair of pajamas can change how a child feels about bedtime.
-                            Thank you for being part of it.
+                            This was the first year, and I hope to run it again next holiday season. If you&rsquo;d
+                            like to hear when it comes back, get in touch.
                         </p>
                         <div className="bd-cta-buttons">
-                            <Button href={WISHLIST_URL} variant="primary" className="bd-btn">
-                                Shop the wishlist <ExternalLink size={14} style={{ marginLeft: '6px', opacity: 0.7 }} />
-                            </Button>
                             <Button to="/contact" variant="outline" className="bd-btn">
                                 Get in touch
                             </Button>

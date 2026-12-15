@@ -282,3 +282,38 @@
     color: var(--color-text-heading);
     border-color: #fff;
 }
+
+/* Impact stats (recap) */
+.bd-impact {
+    text-align: center;
+}
+
+.bd-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(1.75rem, 6vw, 4rem);
+    margin-bottom: var(--spacing-lg);
+}
+
+.bd-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bd-stat-num {
+    font-family: var(--font-heading);
+    font-size: clamp(2.8rem, 6vw, 3.8rem);
+    font-weight: 600;
+    color: var(--color-accent-terracotta);
+    line-height: 1;
+}
+
+.bd-stat-label {
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    letter-spacing: 0.04em;
+    color: var(--color-text-secondary);
+    margin-top: var(--spacing-sm);
+}
