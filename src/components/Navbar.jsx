@@ -21,7 +21,6 @@ const Navbar = () => {
         { name: 'Speaking', path: '/speaking' },
         { name: 'Poetry', path: '/poetry' },
         { name: 'Contact', path: '/contact' },
-        { name: 'Book Drive', path: '/book-drive', cta: true },
     ];
 
     return (
