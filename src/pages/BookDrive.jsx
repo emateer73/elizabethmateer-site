@@ -55,9 +55,9 @@ const BookDrive = () => {
                         </div>
                     </div>
                     <p>
-                        Most of it came from my own building, neighbors who quietly filled a box in the lobby,
-                        alongside friends and a few people I have never met. Every book and every pair of pajamas
-                        is going to a child who will have a warmer night because of it.
+                        Most of it came from my own building. Neighbors filled a box in the lobby, along with
+                        friends and a few people I had never met. All of it is going to kids in the Boston area
+                        through Beyond Bedtime.
                     </p>
                 </section>
 
@@ -66,10 +66,9 @@ const BookDrive = () => {
                 {/* Why */}
                 <section className="bd-section bd-why">
                     <p>
-                        One of my first volunteer experiences was reading to children through the Pajama Program
-                        in New York. A book of one&rsquo;s own and a fresh pair of pajamas are small things that do
-                        something quietly steadying for a kid at the end of the day, and a lot of children never
-                        get either one new. This was a way to bring that full circle.
+                        Years ago I volunteered with the Pajama Program in New York, reading to kids who didn&rsquo;t
+                        have books at home. A new book and a fresh pair of pajamas aren&rsquo;t much on their own, but
+                        a lot of kids never get either one new. This was a way to do that again, here.
                     </p>
                 </section>
 
